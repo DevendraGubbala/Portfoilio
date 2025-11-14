@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Devendra | Portfolio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar">
+    <div class="logo">DEVENDRA</div>
+    <ul class="lists">
+      <li><label data-target="about">ABOUT</label></li>
+      <li><label data-target="experience">EXPERIENCE</label></li>
+      <li><label data-target="projects">PROJECTS</label></li>
+      <li><label data-target="contact">CONTACT</label></li>
+    </ul>
+  </nav>
+  <section id="about" class="section active">
+    <div class="sec-1-1"><img src="deva.jpg" alt="Devendra" /></div>
+    <div class="sec-1-2">
+      <span class="intro">HELLO I'M</span>
+      <h1>DEVENDRA</h1>
+      <span class="role">JAVA FULLSTACK DEVELOPER</span>
+      <p>
+        Hi! I’m Gubbala Devendra, a passionate Web Developer and Information
+        Technology graduate from Dr. M.G.R. University. I enjoy creating modern,
+        responsive, and user-friendly web applications using HTML, CSS,
+        JavaScript, React JS, Firebase, and Java.
+      </p>
+      <div>
+        <a href="GubbalaDevaResume.pdf" download class="btn">DOWNLOAD CV</a>
+        <button id="contactBtn" class="btn">CONTACT INFO</button>
+      </div>
+      <div class="social-icons">
+        <a href="https://www.linkedin.com/in/gubbala-devendra-a69901242" target="_blank">
+          <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="https://github.com/DevendraGubbala" target="_blank">
+          <i class="fab fa-github"></i>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section id="experience" class="section">
+    <div class="content-box">
+      <h2>Experience</h2>
+      <div class="exp-item">
+        <p><b>Web Development Intern</b> at Skolar (Dec 2023 - Feb 2024)</p>
+        <ul>
+          <li>Developed responsive web applications using HTML, CSS, JS, and Firebase.</li>
+          <li>Implemented user authentication and dynamic data handling.</li>
+          <li>Collaborated on full-stack projects and optimized UI/UX design.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  
+  <section id="projects" class="section">
+    <h2>Projects</h2>
+    <div class="projects-grid">
+      <div class="project-card">
+        <b>Smart Irrigation System</b>
+        <p>Automated irrigation using solar energy and IoT sensors.</p>
+      </div>
+      <div class="project-card">
+        <b>Student-Teacher Appointment System</b>
+        <p>Firebase-based web system for scheduling and communication.</p>
+      </div>
+      <div class="project-card">
+        <b>Sports Buddy</b>
+        <p>Firebase-integrated web app for sports event management and booking.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="contact-box">
+      <h2>Contact Info</h2>
+      <p>Email: <a href="mailto:dgubbaladevendra@gmail.com">dgubbaladevendra@gmail.com</a></p>
+      <p>Phone: +91 910313465</p>
+      <p>Location: Andhra Pradesh, India</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>© 2025 Devendra | All Rights Reserved</p>
+  </footer>
+
+  <script>
+    let navLabels = document.querySelectorAll(".lists li label");
+    let sections = document.querySelectorAll(".section");
+    let contactBtn = document.getElementById("contactBtn");
+
+    function showSection(id) {
+      sections.forEach((sec) => {
+        sec.classList.remove("active");
+        sec.style.display = "none";
+      });
+      let target = document.getElementById(id);
+      if (target) {
+        target.classList.add("active");
+        target.style.display = "flex";
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    navLabels.forEach((label) => {
+      label.addEventListener("click", () => {
+        let target = label.getAttribute("data-target");
+        showSection(target);
+      });
+    });
+    contactBtn.addEventListener("click", () => showSection("contact"));
+  </script>
+</body>
+</html>
